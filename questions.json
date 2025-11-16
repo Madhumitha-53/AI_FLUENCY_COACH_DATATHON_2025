@@ -1,0 +1,41 @@
+{
+  "easy": [
+    "Describe your favorite hobby.",
+    "What did you do last weekend?",
+    "Tell me about your family."
+  ],
+  "medium": [
+    "Describe a place you have visited.",
+    "What are the advantages of living in a city?",
+    "Discuss a book you have read recently."
+  ],
+  "hard": [
+    "What are the challenges of climate change?",
+    "Discuss the impact of technology on education.",
+    "What is your opinion on globalization?"
+  ],
+  "vocabulary_speech": [
+    "What is the synonym of 'happy'?",
+    "Define the word 'resilient'.",
+    "What does 'ubiquitous' mean?",
+    "Explain the difference between 'affect' and 'effect'.",
+    "What is an antonym for 'benevolent'?",
+    "Define 'ephemeral'.",
+    "What does 'pragmatic' mean in a sentence?",
+    "Explain the word 'cognizant'.",
+    "What is the meaning of 'altruistic'?",
+    "Define 'meticulous'."
+  ],
+  "vocabulary_essay": [
+    "What is a synonym for 'advantage'?",
+    "What does 'sustainable' mean?",
+    "Choose the correct word: The ___ of global warming is concerning.",
+    "What is the opposite of 'innovative'?",
+    "Complete: Education should be ___ to all children.",
+    "What does 'mandatory' mean?",
+    "Choose: Technology has ___ our lives significantly.",
+    "What is a synonym for 'essential'?",
+    "Complete: The ___ of the research was groundbreaking.",
+    "What does 'controversial' mean?"
+  ]
+}

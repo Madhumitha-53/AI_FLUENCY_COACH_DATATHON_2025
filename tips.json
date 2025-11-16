@@ -1,0 +1,18 @@
+{
+  "fluency": {
+    "tips": ["Practice speaking without pausing too much.", "Read aloud daily to improve flow."],
+    "links": ["https://www.youtube.com/watch?v=example1"]
+  },
+  "grammar": {
+    "tips": ["Use simple sentences to avoid errors.", "Learn common grammar rules."],
+    "links": ["https://www.youtube.com/watch?v=example2"]
+  },
+  "pronunciation": {
+    "tips": ["Listen to native speakers and mimic.", "Record yourself and compare."],
+    "links": ["https://www.youtube.com/watch?v=example3"]
+  },
+  "confidence": {
+    "tips": ["Breathe deeply before speaking.", "Smile while talking to sound more confident."],
+    "links": ["https://www.youtube.com/watch?v=example4"]
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fluency Coach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0e1117;
+            color: #fafafa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        h1, h2 {
+            color: #fafafa;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        button {
+            background-color: #262730;
+            color: #fafafa;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3a3f4b;
+        }
+        .results {
+            background-color: #262730;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .metric {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 AI Fluency Coach</h1>
+        <p>Upload your audio response to a speaking question and get instant feedback!</p>
+
+        <form action="/analyze" method="post" enctype="multipart/form-data">
+            <label for="question">Select a Question:</label>
+            <select name="question" id="question">
+                {% for q in questions %}
+                <option value="{{ q }}">{{ q }}</option>
+                {% endfor %}
+            </select><br>
+            <label for="audio">Upload Audio (.wav or .mp3):</label>
+            <input type="file" name="audio" id="audio" accept=".wav,.mp3" required><br>
+            <button type="submit">Analyze Speech</button>
+        </form>
+
+        {% if results %}
+        <div class="results">
+            <h2>Analysis Results</h2>
+            <p><strong>Transcript:</strong> {{ results.transcript }}</p>
+            <p><strong>Corrected Text:</strong> {{ results.corrected }}</p>
+            <div class="metric">
+                <h3>Band Score</h3>
+                <p>{{ results.band_score }}</p>
+            </div>
+            <div class="metric">
+                <h3>Fluency</h3>
+                <p>{{ results.fluency_score }}</p>
+            </div>
+            <div class="metric">
+                <h3>Grammar</h3>
+                <p>{{ results.grammar_score }}</p>
+            </div>
+            <div class="metric">
+                <h3>Pronunciation</h3>
+                <p>{{ results.pron_score }}</p>
+            </div>
+            <div class="metric">
+                <h3>Confidence</h3>
+                <p>{{ results.conf_score }}</p>
+            </div>
+            <h3>Recommendations</h3>
+            <ul>
+                {% for rec in results.recommendations %}
+                <li>{{ rec }}</li>
+                {% endfor %}
+            </ul>
+            <h3>Speech Waveform</h3>
+            <img src="data:image/png;base64,{{ results.waveform }}" alt="Waveform">
+            <h3>Spectrogram</h3>
+            <img src="data:image/png;base64,{{ results.spectrogram }}" alt="Spectrogram">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
